@@ -2,7 +2,7 @@
 // IMPORTANTE: Substitua esta URL pela URL do seu Google Apps Script depois de fazer deploy
 const CONFIG = {
     // URL do Google Apps Script (Web App)
-    API_URL: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec',
+    API_URL: 'https://script.google.com/macros/s/AKfycbzSt6BZ90drrWa0sbWMA5EKDCb4DoATwWKYJPWU5FcgOxuPcNJGrpPyWvgNGe9RvOau/exec',
     
     // Intervalo de atualização de localização (em milissegundos)
     LOCATION_UPDATE_INTERVAL: 15000, // 15 segundos
