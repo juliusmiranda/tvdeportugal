@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>TVDE - Super Admin</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="super-page">
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-left">
+                <h2>Super Admin</h2>
+                <span id="superName" class="user-name"></span>
+            </div>
+            <div class="navbar-right">
+                <button id="logoutBtn" class="btn btn-secondary" data-testid="logout-button">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="empresas" data-testid="tab-empresas">Empresas</button>
+            <button class="tab-btn" data-tab="admins" data-testid="tab-admins">Administradores</button>
+            <button class="tab-btn" data-tab="stats" data-testid="tab-stats">Estatísticas</button>
+        </div>
+
+        <div id="empresas" class="tab-content active">
+            <div class="section-header">
+                <h3>Gestão de Empresas</h3>
+                <button id="addEmpresaBtn" class="btn btn-primary" data-testid="add-empresa-button">Adicionar Empresa</button>
+            </div>
+            <div id="empresasList" class="list-container" data-testid="empresas-list"></div>
+        </div>
+
+        <div id="admins" class="tab-content" style="display:none;">
+            <div class="section-header">
+                <h3>Gestão de Administradores</h3>
+                <button id="addAdminBtn" class="btn btn-primary" data-testid="add-admin-button">Adicionar Admin</button>
+            </div>
+            <div id="adminsList" class="list-container" data-testid="admins-list"></div>
+        </div>
+
+        <div id="stats" class="tab-content" style="display:none;">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h4>Total Empresas</h4>
+                    <p class="stat-value" id="totalEmpresas" data-testid="total-empresas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Motoristas</h4>
+                    <p class="stat-value" id="totalMotoristas" data-testid="total-motoristas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Motoristas Online</h4>
+                    <p class="stat-value" id="motoristasOnline" data-testid="motoristas-online">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Empresas Ativas</h4>
+                    <p class="stat-value" id="empresasAtivas" data-testid="empresas-ativas">0</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Adicionar Empresa -->
+    <div id="modalEmpresa" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Empresa</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="formEmpresa">
+                <div class="form-group">
+                    <label>Nome da Empresa</label>
+                    <input type="text" id="empresaNome" required data-testid="empresa-nome">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" data-testid="submit-empresa">Criar Empresa</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalEmpresa')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Admin -->
+    <div id="modalAdmin" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Administrador</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="formAdmin">
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" id="adminNome" required data-testid="admin-nome">
+                </div>
+                <div class="form-group">
+                    <label>Utilizador</label>
+                    <input type="text" id="adminUser" required data-testid="admin-user">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="adminSenha" required data-testid="admin-senha">
+                </div>
+                <div class="form-group">
+                    <label>Empresa</label>
+                    <select id="adminEmpresa" required data-testid="admin-empresa">
+                        <option value="">Selecione uma empresa</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" data-testid="submit-admin">Criar Admin</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalAdmin')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        // Verificar autenticação
+        const userData = JSON.parse(localStorage.getItem('tvde_user') || '{}');
+        if (!userData.token || userData.tipo !== 'super_admin') {
+            window.location.href = 'tvde-index.html';
+        }
+
+        document.getElementById('superName').textContent = userData.nome;
+        
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('tvde_user');
+            window.location.href = 'tvde-index.html';
+        });
+
+        initSuperAdminPage();
+    </script>
+</body>
+</html>

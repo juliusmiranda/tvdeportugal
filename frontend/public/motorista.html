@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>TVDE - Painel Motorista</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="motorista-page">
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-left">
+                <h2>Painel Motorista</h2>
+                <span id="motoristaName" class="user-name"></span>
+            </div>
+            <div class="navbar-right">
+                <button id="logoutBtn" class="btn btn-secondary" data-testid="logout-button">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="status-card">
+            <div class="status-header">
+                <h3>Estado Atual</h3>
+                <div id="statusIndicator" class="status-indicator offline" data-testid="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Offline</span>
+                </div>
+            </div>
+
+            <div class="status-controls">
+                <button id="toggleOnlineBtn" class="btn btn-large btn-success" data-testid="toggle-online-button">
+                    Ficar Online
+                </button>
+            </div>
+
+            <div class="vehicle-info" id="vehicleInfo" data-testid="vehicle-info">
+                <p><strong>Veículo:</strong> <span id="vehicleDetails">Não associado</span></p>
+            </div>
+        </div>
+
+        <div class="hours-card">
+            <h3>Registo de Horas</h3>
+            
+            <div class="current-shift" id="currentShift" style="display:none;" data-testid="current-shift">
+                <div class="shift-info">
+                    <p><strong>Início do turno:</strong> <span id="shiftStart"></span></p>
+                    <p><strong>Tempo decorrido:</strong> <span id="shiftDuration">00:00:00</span></p>
+                </div>
+                <button id="sairBtn" class="btn btn-danger" data-testid="sair-button">Sair do Turno</button>
+            </div>
+
+            <div class="shift-start" id="shiftStart_" data-testid="shift-start">
+                <button id="entrarBtn" class="btn btn-primary btn-large" data-testid="entrar-button">Entrar no Turno</button>
+            </div>
+
+            <div class="hours-summary">
+                <div class="summary-item">
+                    <span class="summary-label">Hoje</span>
+                    <span id="hoursToday" class="summary-value" data-testid="hours-today">0h 00m</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Este Mês</span>
+                    <span id="hoursMonth" class="summary-value" data-testid="hours-month">0h 00m</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <h3>Localização</h3>
+            <div class="location-status" id="locationStatus" data-testid="location-status">
+                <p>GPS: <span id="gpsStatus">Inativo</span></p>
+                <p id="lastUpdate">Última atualização: Nunca</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/horas.js"></script>
+    <script>
+        // Verificar autenticação
+        const userData = JSON.parse(localStorage.getItem('tvde_user') || '{}');
+        if (!userData.token || userData.tipo !== 'motorista') {
+            window.location.href = 'tvde-index.html';
+        }
+
+        // Configurar página
+        document.getElementById('motoristaName').textContent = userData.nome;
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('tvde_user');
+            window.location.href = 'tvde-index.html';
+        });
+
+        // Inicializar funcionalidades
+        initMotoristaPage();
+    </script>
+</body>
+</html>

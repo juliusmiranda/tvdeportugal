@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>TVDE Portugal - Login</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-container">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/>
+                        <path d="M6 17v5"/>
+                        <path d="M18 17v5"/>
+                        <path d="M3 12h18"/>
+                    </svg>
+                    <h1>TVDE Portugal</h1>
+                </div>
+                <p class="login-subtitle">Sistema de Gestão de Motoristas</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Utilizador</label>
+                    <input type="text" id="username" name="username" required autocomplete="username" data-testid="username-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Palavra-passe</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password" data-testid="password-input">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" data-testid="login-button">
+                        <span id="loginButtonText">Entrar</span>
+                        <span id="loginSpinner" class="spinner" style="display:none;"></span>
+                    </button>
+                </div>
+
+                <div id="loginError" class="error-message" style="display:none;" data-testid="login-error"></div>
+            </form>
+
+            <div class="login-footer">
+                <p>Sistema desenvolvido para empresas TVDE em Portugal</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('Service Worker registado', reg))
+                .catch(err => console.log('Erro ao registar Service Worker', err));
+        }
+    </script>
+</body>
+</html>

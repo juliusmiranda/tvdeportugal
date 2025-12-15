@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>TVDE - Admin Empresa</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="empresa-page">
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-left">
+                <h2>Admin - Empresa</h2>
+                <span id="empresaName" class="user-name"></span>
+            </div>
+            <div class="navbar-right">
+                <button id="logoutBtn" class="btn btn-secondary" data-testid="logout-button">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="dashboard" data-testid="tab-dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="mapa" data-testid="tab-mapa">Mapa</button>
+            <button class="tab-btn" data-tab="motoristas" data-testid="tab-motoristas">Motoristas</button>
+            <button class="tab-btn" data-tab="veiculos" data-testid="tab-veiculos">Veículos</button>
+            <button class="tab-btn" data-tab="relatorios" data-testid="tab-relatorios">Relatórios</button>
+        </div>
+
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h4>Motoristas Online</h4>
+                    <p class="stat-value" id="motoristasOnline" data-testid="motoristas-online">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Motoristas</h4>
+                    <p class="stat-value" id="totalMotoristas" data-testid="total-motoristas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Horas Hoje</h4>
+                    <p class="stat-value" id="horasHoje" data-testid="horas-hoje">0h</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Horas Mês</h4>
+                    <p class="stat-value" id="horasMes" data-testid="horas-mes">0h</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="mapa" class="tab-content" style="display:none;">
+            <div id="map" class="map-container" data-testid="map-container"></div>
+        </div>
+
+        <div id="motoristas" class="tab-content" style="display:none;">
+            <div class="section-header">
+                <h3>Gestão de Motoristas</h3>
+                <button id="addMotoristaBtn" class="btn btn-primary" data-testid="add-motorista-button">Adicionar Motorista</button>
+            </div>
+            <div id="motoristasList" class="list-container" data-testid="motoristas-list"></div>
+        </div>
+
+        <div id="veiculos" class="tab-content" style="display:none;">
+            <div class="section-header">
+                <h3>Gestão de Veículos</h3>
+                <button id="addVeiculoBtn" class="btn btn-primary" data-testid="add-veiculo-button">Adicionar Veículo</button>
+            </div>
+            <div id="veiculosList" class="list-container" data-testid="veiculos-list"></div>
+        </div>
+
+        <div id="relatorios" class="tab-content" style="display:none;">
+            <div class="section-header">
+                <h3>Relatórios de Horas</h3>
+                <div class="filter-group">
+                    <input type="date" id="filterDate" class="form-control" data-testid="filter-date">
+                    <select id="filterMotorista" class="form-control" data-testid="filter-motorista">
+                        <option value="">Todos os motoristas</option>
+                    </select>
+                    <button id="exportCsvBtn" class="btn btn-secondary" data-testid="export-csv-button">Exportar CSV</button>
+                </div>
+            </div>
+            <div id="relatoriosList" class="table-container" data-testid="relatorios-list"></div>
+        </div>
+    </main>
+
+    <!-- Modal Adicionar Motorista -->
+    <div id="modalMotorista" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Motorista</h3>
+                <button class="modal-close" data-testid="modal-close">&times;</button>
+            </div>
+            <form id="formMotorista">
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" id="motoristaNome" required data-testid="motorista-nome">
+                </div>
+                <div class="form-group">
+                    <label>Utilizador</label>
+                    <input type="text" id="motoristaUser" required data-testid="motorista-user">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="motoristaSenha" required data-testid="motorista-senha">
+                </div>
+                <div class="form-group">
+                    <label>Veículo</label>
+                    <select id="motoristaVeiculo" data-testid="motorista-veiculo">
+                        <option value="">Sem veículo</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" data-testid="submit-motorista">Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalMotorista')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Veículo -->
+    <div id="modalVeiculo" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Veículo</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="formVeiculo">
+                <div class="form-group">
+                    <label>Matrícula</label>
+                    <input type="text" id="veiculoMatricula" required data-testid="veiculo-matricula">
+                </div>
+                <div class="form-group">
+                    <label>Modelo</label>
+                    <input type="text" id="veiculoModelo" required data-testid="veiculo-modelo">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" data-testid="submit-veiculo">Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalVeiculo')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
