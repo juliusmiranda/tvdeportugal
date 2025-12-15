@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Demo - TVDE Portugal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <h1 style="text-align: center; margin-bottom: 24px;">Configurar Dados Demo</h1>
+            <p style="text-align: center; color: #a1a1aa; margin-bottom: 32px;">
+                Clique no botão abaixo para criar dados de demonstração.
+            </p>
+            
+            <button id="setupBtn" class="btn btn-primary btn-large" onclick="setupAndRedirect()" data-testid="setup-button">
+                Configurar Sistema
+            </button>
+            
+            <div id="result" style="margin-top: 24px;"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/demo-data.js"></script>
+    <script>
+        async function setupAndRedirect() {
+            const btn = document.getElementById('setupBtn');
+            const result = document.getElementById('result');
+            
+            btn.disabled = true;
+            btn.textContent = 'Configurando...';
+            
+            await initDemoData();
+            
+            result.innerHTML = `
+                <div class="success-message">
+                    <strong>Sistema configurado!</strong><br>
+                    <br>
+                    <strong>Credenciais de acesso:</strong><br>
+                    Super Admin: <code>superadmin</code> / <code>admin123</code><br>
+                    Admin Empresa: <code>admin</code> / <code>admin123</code><br>
+                    Motorista: <code>joao</code> / <code>joao123</code><br>
+                    <br>
+                    <a href="tvde-index.html" class="btn btn-primary" style="margin-top: 16px;">Ir para Login</a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
